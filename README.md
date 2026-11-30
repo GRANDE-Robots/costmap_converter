@@ -2,17 +2,15 @@
 
 ```mermaid
 flowchart LR
-    M["Nav2 local costmap"] --> P["Converter plugin loaded by TEB"]
+    M["Nav2 local costmap"] --> P["Converter on a private ROS node<br/>inside the TEB controller process"]
     P -->|"polygonal obstacles"| T["Timed Elastic Band optimizer"]
 ```
 
-From the sourced ROS 2 workspace, run `colcon build --packages-up-to costmap_converter`. The converter runs inside the controller process.
+From the sourced ROS 2 workspace, run `colcon build --packages-up-to costmap_converter`.
 
 ## TEB configuration
 
-Select a plugin and place its parameter overrides under the TEB controller
-plugin's `costmap_converter` key. The TEB controller forwards this block to
-the converter's private ROS 2 node. For example:
+TEB forwards the nested `costmap_converter` block to the selected plugin.
 
 ```yaml
 controller_server:
@@ -27,9 +25,7 @@ controller_server:
         convex_hull_min_pt_separation: 0.1
 ```
 
-The worker currently requires `costmap_converter_spin_thread: true`; TEB
-rejects `false` during configuration because the private node has no external
-executor. The dynamic-obstacle plugin receives the actual Nav2 costmap global
+The private node has no external executor, so disabling its spin thread makes configuration fail. The dynamic-obstacle plugin receives the actual Nav2 costmap global
 frame and uses the controller's ROS clock for its output timestamps.
 
 Available plugins are listed in
