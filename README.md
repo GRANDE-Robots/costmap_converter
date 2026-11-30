@@ -1,11 +1,12 @@
 # Costmap converter
 
-`costmap_converter` is a ROS 2 plugin library for converting Nav2 costmaps into
-polygonal obstacles. TEB loads the plugins directly through `pluginlib`; this
-package does not provide a separate converter node.
+```mermaid
+flowchart LR
+    M["Nav2 local costmap"] --> P["Converter plugin loaded by TEB"]
+    P -->|"polygonal obstacles"| T["Timed Elastic Band optimizer"]
+```
 
-The package targets Ubuntu 24.04 and ROS 2 Jazzy. Build it in the GRANDE
-workspace with `colcon build --packages-up-to costmap_converter`.
+From the sourced ROS 2 workspace, run `colcon build --packages-up-to costmap_converter`. The converter runs inside the controller process.
 
 ## TEB configuration
 
@@ -35,3 +36,5 @@ Available plugins are listed in
 [`costmap_converter/costmap_converter_plugins.xml`](costmap_converter/costmap_converter_plugins.xml).
 The package retains the upstream BSD license and contributor attribution. The
 multitarget tracker retains its separate GPLv3 license notices.
+
+For changes to this fork’s guides, follow the [GRANDE documentation guide](https://github.com/GRANDE-Robots/grande/blob/ros2/grande/docs/documentation.md).
