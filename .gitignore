@@ -36,3 +36,6 @@ __pycache__/
 /log/
 /logs/
 /outputs/
+
+# Claude Code's local folder (session settings and worktrees): never committed.
+.claude/
